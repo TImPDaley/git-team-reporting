@@ -123,7 +123,7 @@ RSpec.describe "Reports", type: :request do
       }
     }.not_to change(Report, :count)
 
-    expect(response).to have_http_status(:unprocessable_entity)
+    expect(response).to have_http_status(:unprocessable_content)
     expect(response.body).to include("start_date and end_date")
   end
 

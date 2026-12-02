@@ -16,7 +16,7 @@ bin/dev
 
 App: [http://localhost:3000](http://localhost:3000).
 
-**Without Dev Container:** Ruby 3.4.9, PostgreSQL 16, and the usual Rails toolchain. Copy `env.example` → `.env` if you want env defaults (never commit real tokens).
+**Without Dev Container:** Ruby 4.0.10, PostgreSQL 16, and the usual Rails toolchain. Copy `env.example` → `.env` if you want env defaults (never commit real tokens).
 
 ## What to run before a PR
 

@@ -25,13 +25,13 @@ class ReportsController < ApplicationController
     repository = resolve_repository
     unless repository
       flash.now[:alert] = "Select a saved repository or enter owner and repository name with a team."
-      return render :new, status: :unprocessable_entity
+      return render :new, status: :unprocessable_content
     end
 
     format = (@report_form[:format].presence || "html").to_s
     unless Report::FORMATS.key?(format)
       flash.now[:alert] = "Unknown report format."
-      return render :new, status: :unprocessable_entity
+      return render :new, status: :unprocessable_content
     end
 
     date_range = Reports::DateRange.resolve(
@@ -157,6 +157,6 @@ class ReportsController < ApplicationController
     @formats = Report::FORMATS
     @report_form ||= default_form_values
     flash.now[:alert] = message
-    render :new, status: :unprocessable_entity
+    render :new, status: :unprocessable_content
   end
 end

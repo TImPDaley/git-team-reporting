@@ -20,7 +20,7 @@ class RepositoriesController < ApplicationController
     if @repository.save
       redirect_to @repository, notice: "Repository saved."
     else
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 
@@ -31,7 +31,7 @@ class RepositoriesController < ApplicationController
     if @repository.update(repository_params)
       redirect_to @repository, notice: "Repository updated."
     else
-      render :edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_content
     end
   end
 

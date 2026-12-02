@@ -15,7 +15,7 @@ Local **Ruby on Rails 8** app that generates **developer activity reports** from
 
 | Layer | Choice |
 |--------|--------|
-| Runtime | Ruby 3.4.9, Rails 8.1.x |
+| Runtime | Ruby 4.0.10, Rails 8.1.x |
 | Database | PostgreSQL 16 |
 | UI | Tailwind CSS 4, Hotwire (Turbo/Stimulus), importmap |
 | GitHub | [Octokit](https://github.com/octokit/octokit.rb) REST client |

@@ -6,7 +6,7 @@ Local Ruby on Rails app that generates developer activity reports from GitHub En
 
 **Technology stack:**
 
-- **Ruby**: 3.4.9
+- **Ruby**: 4.0.10
 - **Rails**: ~> 8.1.4
 - **Database**: PostgreSQL 16
 - **UI**: Tailwind CSS 4, Hotwire (Turbo/Stimulus), import maps

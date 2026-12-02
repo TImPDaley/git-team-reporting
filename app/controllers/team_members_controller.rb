@@ -17,7 +17,7 @@ class TeamMembersController < ApplicationController
     if @team_member.save
       redirect_to @team, notice: "Team member added."
     else
-      render :new, status: :unprocessable_entity
+      render :new, status: :unprocessable_content
     end
   end
 
@@ -28,7 +28,7 @@ class TeamMembersController < ApplicationController
     if @team_member.update(team_member_params)
       redirect_to @team, notice: "Team member updated."
     else
-      render :edit, status: :unprocessable_entity
+      render :edit, status: :unprocessable_content
     end
   end
 

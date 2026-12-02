@@ -4,7 +4,7 @@ FROM mcr.microsoft.com/devcontainers/base:ubuntu-24.04
 ENV DEBIAN_FRONTEND=noninteractive
 SHELL ["/bin/bash", "-lc"]
 
-# Base build deps for Ruby 3.4.x and common Rails gems
+# Base build deps for Ruby 4.0.x and common Rails gems
 RUN apt-get update && apt-get install -y --no-install-recommends \
   curl ca-certificates gnupg2 unzip \
   build-essential autoconf bison \
@@ -65,14 +65,14 @@ RUN git clone https://github.com/rbenv/rbenv.git "$RBENV_ROOT" \
   && rbenv --version
 
 # Build & install Ruby (pin to latest stable)
-ARG RUBY_VERSION=3.4.9
+ARG RUBY_VERSION=4.0.10
 RUN RUBY_CONFIGURE_OPTS="--with-openssl-dir=/usr" rbenv install "$RUBY_VERSION" \
   && rbenv global "$RUBY_VERSION" \
   && gem update --system --no-document \
   && gem install bundler --no-document
 
 # Install Rails (pin to latest stable)
-ARG RAILS_VERSION=8.1.4
+ARG RAILS_VERSION=8.1.4.1
 RUN gem install rails -v "$RAILS_VERSION" --no-document \
   && rbenv rehash
 

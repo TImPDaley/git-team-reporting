@@ -4,8 +4,8 @@
         "context": ".",
         "dockerfile": "Dockerfile",
         "args": {
-            "RUBY_VERSION": "3.4.9",
-            "RAILS_VERSION": "8.1.4"
+            "RUBY_VERSION": "4.0.10",
+            "RAILS_VERSION": "8.1.4.1"
         }
     },
     // Features for additional functionality

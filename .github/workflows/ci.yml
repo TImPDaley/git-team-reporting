@@ -18,7 +18,7 @@ jobs:
 
       - name: Install gitleaks
         run: |
-          curl -sSL "https://github.com/gitleaks/gitleaks/releases/download/v8.24.2/gitleaks_8.24.2_linux_x64.tar.gz" \
+          curl -sSL "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz" \
             | tar -xz -C /tmp gitleaks
           sudo install /tmp/gitleaks /usr/local/bin/gitleaks
           gitleaks version
@@ -45,7 +45,7 @@ jobs:
 
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.4.9'
+          ruby-version: .ruby-version
           bundler-cache: true
 
       - uses: actions/setup-node@v7
@@ -68,12 +68,12 @@ jobs:
       - name: DB prepare
         run: |
           bin/rails db:create db:schema:load
-          bin/rails db:migrate || true
+          bin/rails db:migrate
           # Parallel test DBs (numbered 2–4 for parallel_tests)
           for i in 2 3 4; do
             PGPASSWORD=postgres psql -h localhost -U postgres -c "CREATE DATABASE postgres_test${i};" || true
             DATABASE_URL="postgres://postgres:postgres@localhost:5432/postgres_test${i}" bin/rails db:schema:load
-            DATABASE_URL="postgres://postgres:postgres@localhost:5432/postgres_test${i}" bin/rails db:migrate || true
+            DATABASE_URL="postgres://postgres:postgres@localhost:5432/postgres_test${i}" bin/rails db:migrate
           done
 
       # Layout links tailwind.css (app/assets/builds). Rebuild in CI and fail if missing.
@@ -91,6 +91,9 @@ jobs:
 
       - name: Bundler Audit
         run: bin/bundler-audit
+
+      - name: Importmap Audit
+        run: bin/importmap audit
 
       # Run non-system tests in parallel for speed
       - name: Run Non-System Tests in Parallel
@@ -114,6 +117,4 @@ jobs:
           fi
 
       - name: Check Coverage
-        if: hashFiles('coverage/.last_run.json') != ''
         run: bin/check-coverage
-        continue-on-error: true

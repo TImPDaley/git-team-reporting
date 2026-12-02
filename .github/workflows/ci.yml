@@ -117,5 +117,4 @@ jobs:
           fi
 
       - name: Check Coverage
-        if: hashFiles('coverage/.last_run.json') != ''
         run: bin/check-coverage

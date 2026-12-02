@@ -6,7 +6,7 @@ require "json"
 path = "coverage/.last_run.json"
 unless File.exist?(path)
   warn "No coverage report at #{path} — run tests with SimpleCov first"
-  exit 0
+  exit 1
 end
 
 last_run = JSON.parse(File.read(path))

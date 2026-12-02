@@ -53,11 +53,6 @@ RSpec.describe Reports::HtmlRenderer do
     expect(html).to include("Platform")
     expect(html).to include("Alice")
     expect(html).to include("Activity report")
-  end
-
-  it "stringifies symbol keys before rendering" do
-    html = described_class.call(payload: payload)
-
     expect(html).to include("This week (2026-08-01 – 2026-08-07)")
     expect(html).to include("2026-08-05T12:00:00Z")
   end

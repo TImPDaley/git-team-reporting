@@ -40,7 +40,7 @@ gem "thruster", require: false
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
 # Rails 8.1 defaults to :vips; requires system libvips
-gem "image_processing", "~> 2.2"
+gem "image_processing", "~> 2.3"
 gem "ruby-vips", ">= 2.2.1"
 
 # GitHub Enterprise REST API client
@@ -84,6 +84,6 @@ group :test do
 end
 
 # Report export formats (issue #4)
-gem "csv", "~> 3.3" # stdlib gem required on Ruby 3.4+
+gem "csv", "~> 3.4" # stdlib gem required on Ruby 3.4+
 gem "prawn", "~> 2.5"
 gem "prawn-table", "~> 0.2"
